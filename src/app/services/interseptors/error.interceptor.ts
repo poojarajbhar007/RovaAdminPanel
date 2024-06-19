@@ -1,8 +1,8 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 import { throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
-import { AdminServiceService } from './admin-service.service';
-import { MyErrorHandlerComponent } from '../my-error-handler/my-error-handler.component';
+import { AdminServiceService } from '../admin-service.service';
+import { MyErrorHandlerComponent } from '../../my-error-handler/my-error-handler.component';
 import { inject } from '@angular/core';
 import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
