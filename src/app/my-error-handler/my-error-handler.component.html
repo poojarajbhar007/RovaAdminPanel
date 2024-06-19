@@ -1,1 +1,8 @@
-<p>my-error-handler works!</p>
+<h1>Internal Server Error</h1>
+
+@if(errormessage){
+    <h3>{{errormessage}}</h3>
+}
+@else{
+    <h3>Something went wrong, can't find error message</h3>
+}
