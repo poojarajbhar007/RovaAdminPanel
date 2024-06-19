@@ -1,0 +1,21 @@
+<div id="LoginDiv">
+    <div id="LoginContainer">
+        <h1 id="Heading">Rova Admin</h1>
+        <h5 class="error-msz" [hidden]="email.valid || email.untouched" >
+            Enter Valid email
+        </h5>
+        <h5 class="error-msz" [hidden]="password.valid || password.untouched" >
+            Enter Valid password
+        </h5>
+        <form  class="loginPage" [formGroup]="loginForm">
+            <input type="text" placeholder="Enter Email"  [formControl]="email"/><br/>
+            <input type="password" placeholder="Enter Password"  [formControl]="password"/><br/>
+            
+            <button class="submit" [disabled]="loginForm.invalid" (click)="submit()">Submit </button>
+        
+        </form>
+        <div id="LogoContainer"></div>
+    </div>
+    <div id="LoginPosterContainer">    
+    </div>
+</div>
