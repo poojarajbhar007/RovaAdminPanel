@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './services/auth.guard';
 import {LoginComponent} from './login/login.component';
-import { DashboardComponent } from './dashboard/dashboard.component';
 import { MyErrorHandlerComponent } from './my-error-handler/my-error-handler.component';
+import { DashboardComponent } from './dashboard/dashboard.component';
+
 
 export const routes: Routes = [
     {path:'login', component:LoginComponent},
@@ -10,8 +11,8 @@ export const routes: Routes = [
     {path:'', redirectTo:'/login', pathMatch:'full'},
 
     {path:'dashboard',
-        component:DashboardComponent,
-        canActivate:[authGuard]
+        loadComponent:()=>import('./dashboard/dashboard.component').then((mod)=>mod.DashboardComponent),
+        /*canActivate:[authGuard]*/
     },
     
     {path:'MyErrorHandlerComponent',
