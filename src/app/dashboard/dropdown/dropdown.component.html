@@ -1,0 +1,7 @@
+<div id="dropDown">
+    <ul>
+        @for(item of dropdwnNameList; track item){
+            <li><button class="listItem" (click)="callFunctionByName(item.functionname)">{{item.name}}</button></li>
+        }
+    </ul>
+</div>

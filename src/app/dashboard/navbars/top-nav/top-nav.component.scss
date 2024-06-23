@@ -12,21 +12,32 @@ p{
     background-color: #f4efef;
 }
 
-#menuIcon, #bellIcon, #userName, #dropDown{
+
+#menuIcon, #bellIcon, #userName, #dropDownArrow{
     color: #215417; 
     margin-left: 2%; 
-    margin-top: 1%;
+    margin-top: 1.5%;
     margin-right: 1%;
 }
 
-#bellIcon, #userName,#dropDown{
+#bellIcon, #userName,#dropDownArrow{
     position: absolute;
     right: 0px;
 }
+
 #bellIcon{
-    right: 5%;
-}
-#userName{
     right: 2%;
 }
 
+#dropDownArrow{
+    right: 6%;
+}
+
+#userName{
+    right: 8%;
+}
+
+#topnavDropdown{
+    margin-left: 75%;
+    margin-top: 3%;
+}
