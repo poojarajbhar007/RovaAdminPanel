@@ -10,10 +10,16 @@ import { ToastrService } from 'ngx-toastr';
 export class AdminServiceService {
 
   IsLogged: boolean = false;
+  AdminEmail : string='';
+  AdminName : string='user';
+  AdminPhoneNumber : string='';
+  ErrorMessage : string='';
+
   constructor(private http : HttpClient, 
     private cookieService: CookieService,
     private router:Router,
-    private tostr : ToastrService) { }
+    private tostr : ToastrService
+  ) { }
 
   adminlogin(email:any, password:any){
     const body = { email, password };
@@ -25,6 +31,9 @@ export class AdminServiceService {
       if(res.success){
             this.tostr.success("Login Successfully");
             this.setToken(res.response.message);
+            this.AdminEmail = res.response.email;
+            this.AdminName = res.response.name;
+            this.AdminPhoneNumber = res.response.phoneNumber;
             this.router.navigateByUrl('/dashboard');
             this.IsLogged = true;
         }
@@ -47,5 +56,10 @@ export class AdminServiceService {
     this.removeToken();
     this.router.navigateByUrl('/');
     this.IsLogged = false;
+  }
+
+  navigateToErrorPage(err:string){
+    this.ErrorMessage = err;
+    this.router.navigateByUrl('/MyErrorHandlerComponent');
   }
 }

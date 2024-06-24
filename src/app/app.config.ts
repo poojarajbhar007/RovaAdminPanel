@@ -1,11 +1,11 @@
-import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import {  provideToastr } from 'ngx-toastr';
 
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { interceptorServiceInterceptor } from './services/interceptor-service.interceptor';
-import { errorInterceptor } from './services/error.interceptor';
+import { interceptorServiceInterceptor } from './services/interseptors/interceptor-service.interceptor';
+import { errorInterceptor } from './services/interseptors/error.interceptor';
 import {provideAnimationsAsync} from "@angular/platform-browser/animations/async";
 
 export const appConfig: ApplicationConfig = {
@@ -13,6 +13,7 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(withInterceptors([interceptorServiceInterceptor,errorInterceptor])),
     provideToastr(),
-    provideAnimationsAsync()
+    provideAnimationsAsync(),
+    
   ]
 };

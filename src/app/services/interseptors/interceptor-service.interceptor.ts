@@ -1,5 +1,5 @@
 import { HttpInterceptorFn } from '@angular/common/http';
-import {AdminServiceService} from './admin-service.service'
+import {AdminServiceService} from '../admin-service.service'
 import { inject } from '@angular/core';
 
 export const interceptorServiceInterceptor: HttpInterceptorFn = (req, next) => {
