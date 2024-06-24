@@ -1,1 +1,49 @@
-<p>side-nav works!</p>
+    <div style="display: flex;">
+        <div [@slideInOut]="sideNavState" id="SideNav">
+            <div id="ServiceList">
+                <ul>
+                    <div id="Seller">
+                        <li>
+                            <i class="fa fa-home fa-2x" style="color: #215417;"></i>
+                            <button class="listItem">Seller Management</button>
+                        </li>
+                    </div>
+                    
+                    <div id="User">
+                        <li>
+                            <i class="fa fa-users fa-2x"style="color: #215417;"></i>
+                            <button class="listItem">User Management</button>
+                        </li>
+                    </div>
+
+                    <div id="Product">
+                        <li>
+                            <i class="fa fa-product-hunt fa-2x" style="color: #215417;"></i>
+                            <button class="listItem">Product Management</button>
+                        </li>
+                    </div>
+
+                    <div id="Order">
+                        <li>
+                            <i class="fa fa-list fa-2x" style="color: #215417;"></i>
+                            <button class="listItem">Order Management</button>
+                        </li>
+                    </div>
+
+                    <div id="Notifications">
+                        <li>
+                            <i class="fa fa-envelope fa-2x" style="color: #215417;"></i>
+                            <button class="listItem">Notifications and Alerts</button>
+                        </li>
+                    </div>
+                    
+                </ul>
+            </div>
+        </div>
+        <div id="Viewport"[ngClass]="{'expanded': IsToggleClicked}">
+            <canvasjs-chart [options]="chartOptions" [styles]="{width: '80%', height: '70vh'}"></canvasjs-chart> 
+            <router-outlet />
+        </div>
+    </div>
+
+

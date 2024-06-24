@@ -1,12 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { AdminServiceService } from '../../../services/admin-service.service';
 import { DropdownComponent } from '../../dropdown/dropdown.component';
 import { DropdownList } from '../../../models/dropdownList';
+import { SideNavComponent } from '../side-nav/side-nav.component';
 
 @Component({
   selector: 'app-top-nav',
   standalone: true,
-  imports: [DropdownComponent],
+  imports: [DropdownComponent,SideNavComponent],
   templateUrl: './top-nav.component.html',
   styleUrl: './top-nav.component.scss'
 })
@@ -14,6 +15,13 @@ export class TopNavComponent implements OnInit{
   adminname: string ='';
   Isvisible: boolean = false;
   constructor(private adminservice : AdminServiceService){}
+  @ViewChild(SideNavComponent) sideNavComponent!: SideNavComponent;
+
+  onMenuClick() {
+    if (this.sideNavComponent) {
+      this.sideNavComponent.toggleVisibility();
+    }
+  }
 
   list : DropdownList[] =[
     {name:'Profile', functionname: 'profile',service:'adminservice' },
