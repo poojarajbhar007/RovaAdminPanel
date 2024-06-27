@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { AfterViewInit, Component } from '@angular/core';
 import { trigger, state, style, animate, transition } from '@angular/animations';
 import { RouterOutlet } from '@angular/router';
 import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
@@ -24,7 +24,11 @@ import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
     ]
 })
 
-export class SideNavComponent {
+export class SideNavComponent  implements AfterViewInit {
+  
+  ngAfterViewInit(): void {
+    throw new Error('Method not implemented.');
+  }
 
   IsToggleClicked : boolean = false;
 
@@ -37,21 +41,22 @@ export class SideNavComponent {
     return this.IsToggleClicked ? 'out' : 'in';
   }
 
+ 
   chartOptions = {
     title: {
-      text: 'Monthly Sales Data',
+      text: 'Monthly Sales Report',
     },
-    theme: 'light2',
+    theme: 'light1',
     animationEnabled: true,
-    exportEnabled: true,
+    exportEnabled: false,
     axisY: {
       includeZero: true,
-      valueFormatString: '$#,##0k',
+      valueFormatString: '#,##0k',
     },
     data: [
       {
-        type: 'column', //change type to bar, line, area, pie, etc
-        yValueFormatString: '$#,##0k',
+        type: 'area', 
+        yValueFormatString: '#,##0k',
         color: '#215417',
         dataPoints: [
           { label: 'Jan', y: 172 },
@@ -70,4 +75,6 @@ export class SideNavComponent {
       },
     ],
   };
+
+ 
 }

@@ -14,6 +14,7 @@ import { SideNavComponent } from '../side-nav/side-nav.component';
 export class TopNavComponent implements OnInit{
   adminname: string ='';
   Isvisible: boolean = false;
+  menuIcon: any;
   constructor(private adminservice : AdminServiceService){}
   @ViewChild(SideNavComponent) sideNavComponent!: SideNavComponent;
 
@@ -21,6 +22,14 @@ export class TopNavComponent implements OnInit{
     if (this.sideNavComponent) {
       this.sideNavComponent.toggleVisibility();
     }
+    this.menuIcon = document.getElementById('menuIcon');
+    if(this.sideNavComponent.IsToggleClicked){
+      this.menuIcon.style.color='grey';
+    }
+    else{
+      this.menuIcon.style.color='#215417';
+    }
+    
   }
 
   list : DropdownList[] =[
