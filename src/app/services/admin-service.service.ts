@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { CookieService} from 'ngx-cookie-service';
 import { Router } from '@angular/router';
@@ -11,7 +11,7 @@ export class AdminServiceService {
 
   IsLogged: boolean = false;
   AdminEmail : string='';
-  AdminName : string='user';
+  AdminName : string='User';
   AdminPhoneNumber : string='';
   ErrorMessage : string='';
 

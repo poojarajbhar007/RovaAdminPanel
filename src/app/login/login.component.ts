@@ -40,6 +40,7 @@ export class LoginComponent {
     if(this.loginForm.valid){
         try{
             this.adminservice.adminlogin(this.email.value,this.password.value)
+            
         }
         catch(error){
             console.log("Error "+error);
