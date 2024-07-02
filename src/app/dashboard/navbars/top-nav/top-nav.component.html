@@ -1,8 +1,8 @@
 <div class="flex flex-row border-2" id="container">
     <p class="heading italic font-bold text-5xl mx-6 mb-3">Rova</p>
     <div id="Profile" class="self-center flex flex-row gap-2 font-bold">
-            <h3 style="color: rgb(20 122 20);">{{adminname}}</h3>
-            <i class="fa fa-caret-down fa-2x"></i>
+            <p class="font-bold text-2xl">{{adminname}}</p>
+            <fa-icon [icon]="faCaretDown" [size]="'2x'" (click)="onDropdownClick()" style="color: rgb(20 122 20);"></fa-icon>
     </div>
     
 </div>

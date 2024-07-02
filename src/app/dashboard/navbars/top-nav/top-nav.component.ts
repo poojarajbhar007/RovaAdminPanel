@@ -3,15 +3,20 @@ import { AdminServiceService } from '../../../services/admin-service.service';
 import { DropdownComponent } from '../../dropdown/dropdown.component';
 import { DropdownList } from '../../../models/dropdownList';
 import { SideNavComponent } from '../side-nav/side-nav.component';
+import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import {faCaretDown } from '@fortawesome/free-solid-svg-icons';
+
 
 @Component({
   selector: 'app-top-nav',
   standalone: true,
-  imports: [DropdownComponent,SideNavComponent],
+  imports: [DropdownComponent,SideNavComponent,FontAwesomeModule],
   templateUrl: './top-nav.component.html',
   styleUrl: './top-nav.component.scss'
 })
 export class TopNavComponent implements OnInit{
+  faCaretDown = faCaretDown;
+
   adminname: string ='';
   Isvisible: boolean = false;
   menuIcon: any;
