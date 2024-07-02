@@ -3,6 +3,8 @@
     <div id="Profile" class="self-center flex flex-row gap-2 font-bold">
             <p class="font-bold text-2xl">{{adminname}}</p>
             <fa-icon [icon]="faCaretDown" [size]="'2x'" (click)="onDropdownClick()" style="color: rgb(20 122 20);"></fa-icon>
+            
     </div>
     
 </div>
+<app-dropdown [dropdwnNameList]='list' id="topnavDropdown" [hidden]="!Isvisible"></app-dropdown>
