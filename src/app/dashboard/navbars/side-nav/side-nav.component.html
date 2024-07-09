@@ -1,0 +1,23 @@
+<div class="w-60 min-h-screen border-r-2">
+    <div class="pt-8">
+        <div class="flex place-content-center">
+            <img src="rova_icon.png">
+        </div>
+        <div id="menus" class="pl-10 pt-8">
+            @for(menu of menus; track menu){
+                <div id="menuContainer" class="pb-5">
+                    <div id="menuHeader" class="text-xl font-semibold">
+                        <p>{{menu.name}}<p>
+                    </div>
+                    <div id="menuElements" class="pl-5 py-2 font-normal">
+                        <ul class="flex flex-col gap-3">
+                            @for(item of menu.menuList; track item){
+                                <li class="option">{{item}}</li>
+                            }    
+                        </ul>
+                    </div>    
+                </div>    
+            }
+        </div>
+    </div>
+<div>

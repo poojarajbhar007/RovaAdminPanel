@@ -23,19 +23,7 @@ export class TopNavComponent implements OnInit{
   constructor(private adminservice : AdminServiceService){}
   @ViewChild(SideNavComponent) sideNavComponent!: SideNavComponent;
 
-  onMenuClick() {
-    if (this.sideNavComponent) {
-      this.sideNavComponent.toggleVisibility();
-    }
-    this.menuIcon = document.getElementById('menuIcon');
-    if(this.sideNavComponent.IsToggleClicked){
-      this.menuIcon.style.color='grey';
-    }
-    else{
-      this.menuIcon.style.color='#215417';
-    }
-    
-  }
+
 
   list : DropdownList[] =[
     {name:'Profile', functionname: 'profile',service:'adminservice' },

@@ -3,6 +3,7 @@ import { authGuard } from './services/auth.guard';
 import {LoginComponent} from './login/login.component';
 import { MyErrorHandlerComponent } from './my-error-handler/my-error-handler.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { ReportComponent } from './dashboard/report/report.component';
 
 
 export const routes: Routes = [
@@ -14,6 +15,12 @@ export const routes: Routes = [
     {path:'dashboard',
         loadComponent:()=>import('./dashboard/dashboard.component').then((mod)=>mod.DashboardComponent),
         /*canActivate:[authGuard]*/
+        children:[
+            {
+                path: 'report',
+                loadComponent: () => import('./dashboard/report/report.component').then((mod) => mod.ReportComponent),
+            }
+        ]
     },
     
     {path:'MyErrorHandlerComponent',

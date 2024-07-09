@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { AfterViewInit, Component } from '@angular/core';
+import { Component } from '@angular/core';
 import { trigger, state, style, animate, transition } from '@angular/animations';
 import { RouterOutlet } from '@angular/router';
 import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
+import { menuList } from '../../../models/menuList';
 
 @Component({
   selector: 'app-side-nav',
@@ -24,24 +25,16 @@ import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
     ]
 })
 
-export class SideNavComponent  implements AfterViewInit {
+export class SideNavComponent{
   
-  ngAfterViewInit(): void {
-    throw new Error('Method not implemented.');
-  }
+  menus : menuList[]=[
+    {name:"Sellers", menuList :['Registration Request','Products', 'Reports','Suspend Seller'] },
+    {name:"Users", menuList :['Order History','Reports','Complaints'] },
+    {name:"Products", menuList :['Status','Review', 'Sales'] },
+    {name:"Orders", menuList :['All Orders','Order Status'] },
+    {name:"Notifications", menuList :['Send','Received',] }
+  ];
 
-  IsToggleClicked : boolean = false;
-
-
-  toggleVisibility() {
-    this.IsToggleClicked = !this.IsToggleClicked; 
-  }
-
-  get sideNavState() {
-    return this.IsToggleClicked ? 'out' : 'in';
-  }
-
- 
   chartOptions = {
     title: {
       text: 'Monthly Sales Report',
