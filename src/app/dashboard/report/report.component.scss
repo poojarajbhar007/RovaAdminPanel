@@ -1,0 +1,18 @@
+.loader{
+    margin-left: 35%;
+    z-index: 1;
+    margin-top: -30%;
+}
+
+.loaderdiv{
+    background-color: rgb(116, 228, 108);
+    opacity: 0.2;
+    z-index: -1;
+}
+
+#sellersList{
+    height: 71vh;
+    overflow-y: auto;
+    scrollbar-width:thin;  
+    scrollbar-color:rgb(20 122 20) rgb(255 255 255);
+}

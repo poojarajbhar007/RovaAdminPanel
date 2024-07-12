@@ -1,1 +1,83 @@
-<p>report works!</p>
+@if(loading){
+    <div class="loaderdiv h-screen  w-screen">
+    </div>   
+    <div class="loader mt-48 ">
+        <fa-icon [icon]="fahourglass" [size]="'5x'" style="color: rgb(20 122 20); z-index: 10;"></fa-icon>
+    </div> 
+ 
+}
+@else {
+    <div class="m-14 w-screen flex pl-10">
+
+        <div class="leftContainer flex flex-col gap-y-10 pr-10">
+    
+            <div class="orderStatusBox gap-x-5 flex flex-row">
+    
+                <div class="processingOrders border-2 border-green-700 rounded-lg h-24 w-48 shadow-xl">
+                    <fa-icon [icon]="facirclecheck"  style="color: rgb(20 122 20);" class="pl-2"></fa-icon>
+                    <p class="pl-2 pt-2 text-x font-semibold">{{processingCount}}</p>
+                    <p class="pl-2 pt-2 text-x font-semibold">Orders Processing</p>
+                </div> 
+    
+                <div class="shippedOrders border-2 border-green-700 rounded-lg h-24 w-48 shadow-xl">
+                    <fa-icon [icon]="facartflatbed"  style="color: rgb(20 122 20);" class="pl-2"></fa-icon>
+                    <p class="pl-2 pt-2 text-x font-semibold">{{shippedCount}}</p>
+                    <p class="pl-2 pt-2 text-x font-semibold">Orders Shipped</p>
+                </div>
+    
+                <div class="deliveredOrders border-2 border-green-700 rounded-lg h-24 w-48 shadow-xl">
+                    <fa-icon [icon]="fatruckfast"  style="color: rgb(20 122 20);" class="pl-2"></fa-icon>
+                    <p class="pl-2 pt-2 text-x font-semibold">{{deliveredCount}}</p>
+                    <p class="pl-2 pt-2 text-x font-semibold">Orders Delivered</p>
+                </div>
+    
+            </div>
+    
+            <div class="salesChart border-2 border-green-700 h-72 rounded-lg shadow-xl">
+                
+            </div>
+    
+            <div class="orderStatusBox flex flex-row gap-x-5">
+    
+                <div class="recentOrders border-2 border-green-700 rounded-lg h-24 w-48 shadow-xl">
+                    <fa-icon [icon]="falistcheck"  style="color: rgb(20 122 20);" class="pl-2"></fa-icon>
+                    <p class="pl-2 pt-2 text-x font-semibold">{{processingCount}}</p>
+                    <p class="pl-2 pt-2 text-x font-semibold">This month orders</p>
+                </div>
+    
+                <div class="returnedOrders border-2 border-red-700 rounded-lg h-24 w-48 shadow-xl">
+                    <fa-icon [icon]="farightleft"  style="color: #b91c1c;" class="pl-2"></fa-icon>
+                    <p class="pl-2 pt-2 text-x font-semibold">{{returnCount}}</p>
+                    <p class="pl-2 pt-2 text-x font-semibold">Orders Returned</p>
+                </div>
+    
+                <div class="cancelledOrder border-2  border-red-700 rounded-lg h-24 w-48 shadow-xl">
+                    <fa-icon [icon]="facirclexmark"  style="color:#b91c1c;" class="pl-2"></fa-icon>
+                    <p class="pl-2 pt-2 text-x font-semibold">{{cancelledCount}}</p>
+                    <p class="pl-2 pt-2 text-x font-semibold">Orders Cancelled</p>
+                </div>
+    
+            </div>
+    
+        </div>
+    
+    
+        <div class="rightContainer ml-16">
+    
+            <div class="newSellerList border-2  w-96 border-green-700 rounded-lg shadow-xl ">
+                <div class="flex flex-row gap-2">
+                    <fa-icon [icon]="fausertie" [size]="'2x'" style="color: rgb(20 122 20);" class="pl-2 pt-2"></fa-icon>
+                    <p class="pl-2 pt-2 text-xl font-semibold">New Sellers Requests</p>
+                </div>
+                <div id="sellersList" class="font-normal">
+                    <ul class="flex flex-col gap-2">
+                        @for(item of sellerList; track item){
+                            <p class="pl-2 pt-2 text-x font-semibold uppercase">{{item.firstName}}</p>
+                        }  
+                    </ul>
+                </div>  
+            </div>
+           
+        </div>
+    </div>
+}

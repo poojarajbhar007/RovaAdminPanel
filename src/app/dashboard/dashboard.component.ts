@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import {AdminServiceService} from '../services/admin-service.service';
 import { TopNavComponent } from './navbars/top-nav/top-nav.component';
 import { SideNavComponent } from './navbars/side-nav/side-nav.component';
+import { DashboardServicesService } from '../services/dashboard-services.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -14,7 +14,7 @@ import { SideNavComponent } from './navbars/side-nav/side-nav.component';
 })
 export class DashboardComponent {
 
-  constructor(private adminservice: AdminServiceService 
+  constructor(private dashboardservice: DashboardServicesService 
   ){}
 
   

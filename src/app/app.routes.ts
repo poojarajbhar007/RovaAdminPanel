@@ -17,6 +17,11 @@ export const routes: Routes = [
         /*canActivate:[authGuard]*/
         children:[
             {
+                path: '',
+                redirectTo: 'report',
+                pathMatch: 'full'
+              },
+            {
                 path: 'report',
                 loadComponent: () => import('./dashboard/report/report.component').then((mod) => mod.ReportComponent),
             }
