@@ -15,7 +15,6 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(catchError(err => {
       if([400,401,403].includes(err.status)){
         toastr.error(err.error.errorMessage,"Error");
-        adminService.adminlogout();
       }
       else if([500,501,503].includes(err.status)){
           router.navigateByUrl('/MyErrorHandlerComponent');

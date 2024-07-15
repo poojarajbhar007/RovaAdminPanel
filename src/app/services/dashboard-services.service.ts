@@ -1,14 +1,14 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { async } from 'rxjs';
+import { ToastrService } from 'ngx-toastr';
 
 @Injectable({
   providedIn: 'root'
 })
 export class DashboardServicesService {
 
-  constructor(private http : HttpClient, private router:Router) { 
+  constructor(private http : HttpClient, private router:Router,private tostr : ToastrService) { 
 
   }
 
@@ -20,6 +20,7 @@ export class DashboardServicesService {
   returnedOrderCount:number|undefined;
   processingCount:number| undefined;
   sellersList:any;
+  currentYearSalesReport: any;
 
   async cancelledOrders(){
     const headers = new HttpHeaders({
@@ -125,4 +126,35 @@ export class DashboardServicesService {
     }
   }
   
+  async getAllSalesCurrentYear(){
+    const headers = new HttpHeaders({
+      'Content-Type': 'application/json'
+    });
+
+    try {
+      const res: any = await this.http.get("https://developement_rovo.acelucid.com/api/AdminService/GetAllSalesByCurrentYear ", { headers }).toPromise();
+
+      if (res.success) {
+        this.currentYearSalesReport = res.response;
+      } 
+    } catch (error) {
+      console.error('HTTP Error:', error);
+    } 
+  }
+
+  async approveSeller(phoneNumber:string){
+    const params = new HttpParams()
+    .set('IsApproved', 'true')
+    .set('phone_no', phoneNumber);
+
+    try {
+      const res: any = await this.http.post("https://developement_rovo.acelucid.com/api/AdminService/ApproveSeller",null ,{ params }).toPromise();
+
+      if (res.success) {
+        this.tostr.success("Seller Approved");
+      } 
+    } catch (error) {
+      this.tostr.error("Something went wrong ");
+    }
+  }
 }

@@ -3,12 +3,14 @@ import { Component } from '@angular/core';
 import { trigger, state, style, animate, transition } from '@angular/animations';
 import { RouterOutlet } from '@angular/router';
 import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { menuList } from '../../../models/menuList';
+import { PathServiceService } from '../../../services/path-service.service';
 
 @Component({
   selector: 'app-side-nav',
   standalone: true,
-  imports: [CommonModule,RouterOutlet,CanvasJSAngularChartsModule],
+  imports: [CommonModule,RouterOutlet,CanvasJSAngularChartsModule,MatTooltipModule],
   templateUrl: './side-nav.component.html',
   styleUrl: './side-nav.component.scss',
     animations:[
@@ -26,6 +28,8 @@ import { menuList } from '../../../models/menuList';
 })
 
 export class SideNavComponent{
+
+  constructor (private pathService:PathServiceService){}
   
   menus : menuList[]=[
     {name:"Sellers", menuList :['Registration Request','Products', 'Reports','Suspend Seller'] },
@@ -35,39 +39,8 @@ export class SideNavComponent{
     {name:"Notifications", menuList :['Send','Received',] }
   ];
 
-  chartOptions = {
-    title: {
-      text: 'Monthly Sales Report',
-    },
-    theme: 'light1',
-    animationEnabled: true,
-    exportEnabled: false,
-    axisY: {
-      includeZero: true,
-      valueFormatString: '#,##0k',
-    },
-    data: [
-      {
-        type: 'area', 
-        yValueFormatString: '#,##0k',
-        color: '#215417',
-        dataPoints: [
-          { label: 'Jan', y: 172 },
-          { label: 'Feb', y: 189 },
-          { label: 'Mar', y: 201 },
-          { label: 'Apr', y: 240 },
-          { label: 'May', y: 166 },
-          { label: 'Jun', y: 196 },
-          { label: 'Jul', y: 218 },
-          { label: 'Aug', y: 167 },
-          { label: 'Sep', y: 175 },
-          { label: 'Oct', y: 152 },
-          { label: 'Nov', y: 156 },
-          { label: 'Dec', y: 164 },
-        ],
-      },
-    ],
-  };
-
+  onLogoClick(){
+    this.pathService.redirectToDashBoard();
+  }
  
 }

@@ -1,11 +1,10 @@
-@if(loading){
-    <div class="loaderdiv h-screen  w-screen">
-    </div>   
-    <div class="loader mt-48 ">
-        <fa-icon [icon]="fahourglass" [size]="'5x'" style="color: rgb(20 122 20); z-index: 10;"></fa-icon>
-    </div> 
- 
-}
+@if(loading){ 
+  <div class="loaderdiv h-screen  w-screen">
+        <div class="loader h-[30%] w-[10%]" >
+            <img src="loader.gif" alt="Your GIF" />
+        </div> 
+    </div>  
+} 
 @else {
     <div class="m-14 w-screen flex pl-10">
 
@@ -34,7 +33,7 @@
             </div>
     
             <div class="salesChart border-2 border-green-700 h-72 rounded-lg shadow-xl">
-                
+                <canvasjs-chart [options]="chartOptions" [styles]="{width: '100%', height: '35vh'}"></canvasjs-chart> 
             </div>
     
             <div class="orderStatusBox flex flex-row gap-x-5">
@@ -72,7 +71,11 @@
                 <div id="sellersList" class="font-normal">
                     <ul class="flex flex-col gap-2">
                         @for(item of sellerList; track item){
-                            <p class="pl-2 pt-2 text-x font-semibold uppercase">{{item.firstName}}</p>
+                            <div class="relative flex flex-row">
+                                <p class="pl-2 pt-2 text-x font-semibold uppercase">{{item.firstName}}</p>
+                                <button id={{item.sellerId}} class="approveBtn absolute right-[8%] text-red-700"   
+                                (click)="approveSeller(item.phoneNumber)" value="{{item.sellerId}} ">Approve</button>
+                            </div>
                         }  
                     </ul>
                 </div>  
@@ -81,3 +84,7 @@
         </div>
     </div>
 }
+    
+
+
+
