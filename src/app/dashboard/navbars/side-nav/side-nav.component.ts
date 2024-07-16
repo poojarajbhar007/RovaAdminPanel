@@ -32,11 +32,52 @@ export class SideNavComponent{
   constructor (private pathService:PathServiceService){}
   
   menus : menuList[]=[
-    {name:"Sellers", menuList :['Registration Request','Products', 'Reports','Suspend Seller'] },
-    {name:"Users", menuList :['Order History','Reports','Complaints'] },
-    {name:"Products", menuList :['Status','Review', 'Sales'] },
-    {name:"Orders", menuList :['All Orders','Order Status'] },
-    {name:"Notifications", menuList :['Send','Received',] }
+    {
+      name: { menuName: "Sellers", functionName: "sellerDashboard()" },
+      menuList: [
+          { menuName: 'Registration Request', functionName: 'registerRequest()' },
+          { menuName: 'Products', functionName: 'products()' },
+          { menuName: 'Reports', functionName: 'reports()' },
+          { menuName: 'Suspend Seller', functionName: 'suspendSeller()' }
+      ]
+    },
+    {
+      name: { menuName: "Users", functionName: "UsersDashboard()" },
+      menuList: [
+        { menuName: 'Order History', functionName: 'OrderHistory()' },
+        { menuName: 'Reports', functionName: 'reports()' },
+        { menuName: 'Complaints', functionName: 'Complaints()' }
+      ]
+    },
+    {
+      name: { menuName: "Products", functionName: "ProductsDashboard()" },
+      menuList: [
+        { menuName: 'Status', functionName: 'Status()' },
+        { menuName: 'Review', functionName: 'Review()' },
+        { menuName: 'Sales', functionName: 'Sales()' }
+      ]
+    },
+    {
+      name: { menuName: "Orders", functionName: "OrdersDashboard()" },
+      menuList: [
+        { menuName: 'All Orders', functionName: 'AllOrders()' },
+        { menuName: 'Order Status', functionName: 'OrderStatus()' },
+      ]
+    },
+    {
+      name: { menuName: "Orders", functionName: "OrdersDashboard()" },
+      menuList: [
+        { menuName: 'All Orders', functionName: 'AllOrders()' },
+        { menuName: 'Order Status', functionName: 'OrderStatus()' },
+      ]
+    },
+    {
+      name: { menuName: "Notifications", functionName: "NotificationsDashboard()" },
+      menuList: [
+        { menuName: 'Send', functionName: 'Send()' },
+        { menuName: 'Received', functionName: 'Received()' },
+      ]
+    }
   ];
 
   onLogoClick(){

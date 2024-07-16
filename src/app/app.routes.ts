@@ -4,16 +4,18 @@ import {LoginComponent} from './login/login.component';
 import { MyErrorHandlerComponent } from './my-error-handler/my-error-handler.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { ReportComponent } from './dashboard/report/report.component';
+import { UserComponent } from './dashboard/user/user.component';
 
 
 export const routes: Routes = [
     {path:'login', component:LoginComponent},
     
-    {path:'', redirectTo:'/login', pathMatch:'full'},
+    //{path:'', redirectTo:'/login', pathMatch:'full'},
+    {path:'', redirectTo:'/dashboard', pathMatch:'full'},
 
     {path:'dashboard',
         loadComponent:()=>import('./dashboard/dashboard.component').then((mod)=>mod.DashboardComponent),
-        canActivate:[authGuard],
+        //canActivate:[authGuard],
         children:[
             {
                 path: '',
@@ -23,6 +25,10 @@ export const routes: Routes = [
             {
                 path: 'report',
                 loadComponent: () => import('./dashboard/report/report.component').then((mod) => mod.ReportComponent),
+            },
+            {
+                path: 'user',
+                loadComponent: () => import('./dashboard/user/user.component').then((mod)=>mod.UserComponent)
             }
         ]
     },

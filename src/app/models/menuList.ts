@@ -1,4 +1,4 @@
 export interface menuList {
-    name: string;
-    menuList: string[]; 
+  name: { menuName: string; functionName: string };
+  menuList: Array<{ menuName: string; functionName: string }>;
   }
