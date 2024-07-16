@@ -1,2 +1,15 @@
-<p>user works!</p>
-<router-outlet></router-outlet>
+<div id="containter" class="m-5 h-[85%] w-[80vw] shadow-2xl">
+    <div id="header">
+        <p class="heading text-green-700 font-bold text-4xl mx-6 mb-3 mt-5">Users</p>
+        <div id="options" class="flex flex-row mb-10">
+            <div><p class="option font-bold text-l mx-6 mb-3">Order History</p></div>
+            <div><p class="option font-bold text-l mx-6 mb-3">Reports</p></div>
+            <div><p class="option font-bold text-l mx-6 mb-3">Complaints</p></div>
+            
+        </div>
+    </div>
+    <div>
+        <router-outlet></router-outlet>
+    </div>
+</div>
+

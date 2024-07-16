@@ -73,7 +73,7 @@
                         @for(item of sellerList; track item){
                             <div class="relative flex flex-row">
                                 <p class="pl-2 pt-2 text-x font-semibold uppercase">{{item.firstName}}</p>
-                                <button id={{item.sellerId}} class="approveBtn absolute right-[8%] text-red-700"   
+                                <button id={{item.sellerId}} class="approveBtn absolute right-[8%] text-green-700"   
                                 (click)="approveSeller(item.phoneNumber)" value="{{item.sellerId}} ">Approve</button>
                             </div>
                         }  
