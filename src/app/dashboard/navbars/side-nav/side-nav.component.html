@@ -7,12 +7,12 @@
             @for(menu of menus; track menu){
                 <div id="menuContainer" class="pb-5">
                     <div id="menuHeader" class="text-xl font-semibold">
-                        <p>{{menu.name}}<p>
+                        <p (click)="callFunctionByName(menu.name.functionName)">{{menu.name.menuName}}<p>
                     </div>
                     <div id="menuElements" class="pl-5 py-2 font-normal">
                         <ul class="flex flex-col gap-3">
                             @for(item of menu.menuList; track item){
-                                <li class="option">{{item}}</li>
+                                <li class="option" (click)="callFunctionByName(item.functionName)">{{item.menuName}}</li>
                             }    
                         </ul>
                     </div>    

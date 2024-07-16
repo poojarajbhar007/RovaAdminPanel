@@ -15,7 +15,7 @@ export class DropdownComponent implements OnInit {
    
   @Input() dropdwnNameList : DropdownList[]=[];
  
-  //to store all functions that is created dynamically according to the provided list
+  //to store all functions that is created dynamically according to the provided list.
   //key will be function name and value will be whole function
   dynamicFunctions: { [key: string]: Function } = {};
 
@@ -27,7 +27,7 @@ export class DropdownComponent implements OnInit {
 
         const functionName = item.functionname;
         this.dynamicFunctions[item.functionname] = () => {
-          //checking if the method exist in the service or not
+          //checking if the method exist in the service or not  
           if (typeof service[functionName] === 'function') {
             service[functionName]();
           } else {

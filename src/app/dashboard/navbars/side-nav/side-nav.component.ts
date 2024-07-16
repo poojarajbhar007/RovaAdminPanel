@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { trigger, state, style, animate, transition } from '@angular/animations';
 import { RouterOutlet } from '@angular/router';
 import { CanvasJSAngularChartsModule } from '@canvasjs/angular-charts';
@@ -27,61 +27,105 @@ import { PathServiceService } from '../../../services/path-service.service';
     ]
 })
 
-export class SideNavComponent{
+export class SideNavComponent implements OnInit{
 
   constructor (private pathService:PathServiceService){}
+
+  ngOnInit(): void {
+    this.createFunctionsFromList()
+  }
   
+  dynamicFunctions: { [key: string]: Function } = {};
+
   menus : menuList[]=[
     {
-      name: { menuName: "Sellers", functionName: "sellerDashboard()" },
+      name: { menuName: "Sellers", functionName: "sellerDashboard" },
       menuList: [
-          { menuName: 'Registration Request', functionName: 'registerRequest()' },
-          { menuName: 'Products', functionName: 'products()' },
-          { menuName: 'Reports', functionName: 'reports()' },
-          { menuName: 'Suspend Seller', functionName: 'suspendSeller()' }
+          { menuName: 'Registration Request', functionName: 'registerRequest' },
+          { menuName: 'Products', functionName: 'products' },
+          { menuName: 'Reports', functionName: 'sellerReports' },
+          { menuName: 'Suspend Seller', functionName: 'suspendSeller' }
       ]
     },
+
     {
-      name: { menuName: "Users", functionName: "UsersDashboard()" },
+      name: { menuName: "Users", functionName: "UsersDashboard" },
       menuList: [
-        { menuName: 'Order History', functionName: 'OrderHistory()' },
-        { menuName: 'Reports', functionName: 'reports()' },
-        { menuName: 'Complaints', functionName: 'Complaints()' }
+        { menuName: 'Order History', functionName: 'OrderHistory' },
+        { menuName: 'Reports', functionName: 'userReports' },
+        { menuName: 'Complaints', functionName: 'Complaints' }
       ]
     },
+
     {
-      name: { menuName: "Products", functionName: "ProductsDashboard()" },
+      name: { menuName: "Products", functionName: "ProductsDashboard" },
       menuList: [
-        { menuName: 'Status', functionName: 'Status()' },
-        { menuName: 'Review', functionName: 'Review()' },
-        { menuName: 'Sales', functionName: 'Sales()' }
+        { menuName: 'Status', functionName: 'Status' },
+        { menuName: 'Review', functionName: 'Review' },
+        { menuName: 'Sales', functionName: 'Sales' }
       ]
     },
+
     {
-      name: { menuName: "Orders", functionName: "OrdersDashboard()" },
+      name: { menuName: "Orders", functionName: "OrdersDashboard" },
       menuList: [
-        { menuName: 'All Orders', functionName: 'AllOrders()' },
-        { menuName: 'Order Status', functionName: 'OrderStatus()' },
+        { menuName: 'All Orders', functionName: 'AllOrders' },
+        { menuName: 'Order Status', functionName: 'OrderStatus' },
       ]
     },
+
     {
-      name: { menuName: "Orders", functionName: "OrdersDashboard()" },
+      name: { menuName: "Notifications", functionName: "NotificationsDashboard" },
       menuList: [
-        { menuName: 'All Orders', functionName: 'AllOrders()' },
-        { menuName: 'Order Status', functionName: 'OrderStatus()' },
-      ]
-    },
-    {
-      name: { menuName: "Notifications", functionName: "NotificationsDashboard()" },
-      menuList: [
-        { menuName: 'Send', functionName: 'Send()' },
-        { menuName: 'Received', functionName: 'Received()' },
+        { menuName: 'Send', functionName: 'Send' },
+        { menuName: 'Received', functionName: 'Received' },
       ]
     }
   ];
 
   onLogoClick(){
     this.pathService.redirectToDashBoard();
+  }
+  
+  createFunctionsFromList(): void {
+    const service: any = this.pathService;
+
+    //for main menu
+    this.menus.forEach((item) => {
+        const functionName = item.name.functionName;
+        this.dynamicFunctions[item.name.functionName] = () => {
+          //checking if the method exist in the service or not  
+          if (typeof service[functionName] === 'function') {
+            service[functionName]();
+          } else {
+            console.error(`Function ${functionName} does not exist on ${service}`);
+          }
+        };
+      });
+
+    //for menu's options
+    this.menus.forEach((item) => {
+      item.menuList.forEach((option)=>{
+        const functionName = option.functionName; 
+        this.dynamicFunctions[option.functionName] = () => {
+          //checking if the method exist in the service or not  
+          if (typeof service[functionName] === 'function') {
+            service[functionName]();
+          } else {
+            console.error(`Function ${functionName} does not exist on ${service}`);
+          }
+        };
+      })
+    });
+  }
+
+  callFunctionByName(functionName: string): void {
+    const func = this.dynamicFunctions[functionName];
+    if (func) {
+      func();
+    } else {
+      console.error(`Function ${functionName} does not exist`);
+    }
   }
  
 }
